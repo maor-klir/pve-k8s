@@ -18,4 +18,8 @@ terraform {
 provider "proxmox" {
   # Configuration options
   insecure = true
+
+  ssh {
+    agent = false
+  }
 }
