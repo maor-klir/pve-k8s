@@ -5,6 +5,10 @@ terraform {
       source  = "bpg/proxmox"
       version = "~> 0.85.1"
     }
+    local = {
+      source  = "hashicorp/local"
+      version = "~> 2.5.3"
+    }
   }
 
   cloud {
@@ -20,6 +24,7 @@ provider "proxmox" {
   insecure = true
 
   ssh {
-    agent = true
+    agent       = false
+    private_key = local_file.private_ssh_key.filename
   }
 }
