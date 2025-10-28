@@ -54,6 +54,6 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
   }
 
   depends_on = [
-    local_file.private_ssh_key
+    data.local_sensitive_file.private_ssh_key
   ]
 }

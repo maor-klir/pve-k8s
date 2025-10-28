@@ -25,6 +25,6 @@ provider "proxmox" {
 
   ssh {
     agent       = false
-    private_key = local_file.private_ssh_key.filename
+    private_key = data.local_sensitive_file.private_ssh_key.content
   }
 }
