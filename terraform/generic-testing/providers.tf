@@ -6,6 +6,13 @@ terraform {
       version = "~> 0.85.1"
     }
   }
+
+  cloud {
+    organization = "maor"
+    workspaces {
+      name = "pve-generic-testing"
+    }
+  }
 }
 
 provider "proxmox" {
