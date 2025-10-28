@@ -27,6 +27,10 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
     type = "l26"
   }
 
+  network_device {
+    bridge = "vmbr0"
+  }
+
   disk {
     datastore_id = "local-lvm"
     file_id      = "local-lvm:iso/talos-nocloud.qcow2"
@@ -48,9 +52,4 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
       }
     }
   }
-
-  network_device {
-    bridge = "vmbr0"
-  }
-
 }
