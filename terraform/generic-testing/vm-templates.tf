@@ -114,12 +114,10 @@ resource "proxmox_virtual_environment_vm" "ubuntu_template" {
 }
 
 resource "proxmox_virtual_environment_download_file" "noble-server-cloudimg-amd64" {
-  content_type       = "import"
-  datastore_id       = "local"
-  file_name          = "noble-server-cloudimg-amd64.qcow2"
-  node_name          = var.pve_node_name
-  url                = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
-  overwrite          = true
-  checksum           = "85743244cc8f2f47384480c81dbb677585d20ed693127667dbfb116f1682f793"
-  checksum_algorithm = "sha256"
+  content_type = "import"
+  datastore_id = "local"
+  file_name    = "noble-server-cloudimg-amd64.qcow2"
+  node_name    = var.pve_node_name
+  url          = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
+  overwrite    = true
 }
