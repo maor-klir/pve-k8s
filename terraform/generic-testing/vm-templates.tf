@@ -32,7 +32,7 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
   }
 
   disk {
-    datastore_id = "local"
+    datastore_id = "local-lvm"
     file_id      = "local:import/talos-nocloud.qcow2"
     interface    = "scsi0"
     iothread     = true
