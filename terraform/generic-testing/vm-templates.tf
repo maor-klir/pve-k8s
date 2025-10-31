@@ -90,7 +90,7 @@ resource "proxmox_virtual_environment_vm" "ubuntu_template" {
 
   disk {
     datastore_id = "local-lvm"
-    import_from  = "local:iso/noble-server-cloudimg-amd64.img"
+    import_from  = "local:import/noble-server-cloudimg-amd64.img"
     interface    = "scsi0"
     iothread     = true
     cache        = "writeback"
