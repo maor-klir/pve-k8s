@@ -25,6 +25,6 @@ provider "proxmox" {
 
   ssh {
     agent       = false
-    private_key = data.local_sensitive_file.private_ssh_key.content
+    private_key = base64decode(var.private_ssh_key)
   }
 }

@@ -33,7 +33,7 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = "local-lvm:iso/talos-nocloud.qcow2"
+    file_id      = "local:import/talos-nocloud.qcow2"
     interface    = "scsi0"
     iothread     = true
     cache        = "writeback"
@@ -53,7 +53,4 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
     }
   }
 
-  depends_on = [
-    data.local_sensitive_file.private_ssh_key
-  ]
 }
