@@ -90,7 +90,7 @@ resource "proxmox_virtual_environment_vm" "ubuntu_template" {
 
   disk {
     datastore_id = "local-lvm"
-    import_from  = proxmox_virtual_environment_download_file.release_20251026_ubuntu_24_04_noble_numbat_cloud_img.id
+    import_from  = "local:iso/noble-server-cloudimg-amd64.img"
     interface    = "scsi0"
     iothread     = true
     cache        = "writeback"
@@ -110,14 +110,4 @@ resource "proxmox_virtual_environment_vm" "ubuntu_template" {
     }
   }
 
-}
-
-resource "proxmox_virtual_environment_download_file" "release_20251026_ubuntu_24_04_noble_numbat_cloud_img" {
-  content_type = "iso"
-  datastore_id = "local"
-  node_name    = var.pve_node_name
-  overwrite    = true
-  url          = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
-  # checksum           = "85743244cc8f2f47384480c81dbb677585d20ed693127667dbfb116f1682f793"
-  # checksum_algorithm = "sha256"
 }
