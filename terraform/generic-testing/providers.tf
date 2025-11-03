@@ -11,12 +11,12 @@ terraform {
     }
   }
 
-  cloud {
-    organization = "maor"
-    workspaces {
-      name = "pve-generic-testing"
-    }
-  }
+  # cloud {
+  #   organization = "maor"
+  #   workspaces {
+  #     name = "pve-generic-testing"
+  #   }
+  # }
 }
 
 provider "proxmox" {
