@@ -28,6 +28,6 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
         gateway = "192.168.0.1"
       }
     }
-
+    user_data_file_id = proxmox_virtual_environment_file.cloud-init-k3s-cp-01.id
   }
 }
