@@ -1,6 +1,7 @@
 users:
   - name: ${username}
-    lock_passwd: yes
+    lock_passwd: false
+    passwd: "$6$xyz$sXrWZQsFxM4buWr1rE0diQEV3ZB4YoHqHHwZYqe9B1R6j56XSheqA4duoR4OBomyBbs0.HBZsFCBU8JfUlc3z1" # Password is 'debug123'
     groups: [adm, cdrom, dip, lxd, sudo]
     shell: /bin/bash
     ssh_authorized_keys:
@@ -18,9 +19,9 @@ write_files:
   - path: /etc/ssh/sshd_config.d/01-ssh-hardening.conf
     content: |
       PermitRootLogin no
-      PasswordAuthentication no
+      PasswordAuthentication yes
       ChallengeResponseAuthentication no
-      UsePAM no
+      UsePAM yes
 
 packages:
   - qemu-guest-agent
