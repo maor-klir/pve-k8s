@@ -3,8 +3,8 @@
 **/.terraform.lock.hcl
 
 # Terraform variable files
-**/*.tfvars
-**/*.auto.tfvars
+# **/*.tfvars
+# **/*.auto.tfvars
 
 # Terraform state files
 **/*.tfstate
