@@ -1,6 +1,6 @@
 resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
   name      = "k3s-cp-01"
-  tags      = ["K3s", "control-plane"]
+  tags      = ["k3s", "control-plane"]
   node_name = var.pve_node_name
   on_boot   = true
 
@@ -9,12 +9,8 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
   }
 
   agent {
-    # NOTE: The agent is installed and enabled as part of the cloud-init configuration in the template VM, see cloud-config.tf
-    # The working agent is *required* to retrieve the VM IP addresses.
-    # If you are using a different cloud-init configuration, or a different clone source
-    # that does not have the qemu-guest-agent installed, you may need to disable the `agent` below and remove the `vm_ipv4_address` output.
-    # See https://registry.terraform.io/providers/bpg/proxmox/latest/docs/resources/virtual_environment_vm#qemu-guest-agent for more details.
-    enabled = false
+    # Enable QEMU Guest Agent
+    enabled = true
   }
 
   initialization {
