@@ -1,7 +1,7 @@
-resource "proxmox_virtual_environment_vm" "talos_template" {
-  name        = "talos-template"
+resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
+  name        = "k3s-ubuntu-template"
   description = "Managed by Terraform"
-  tags        = ["terraform", "talos"]
+  tags        = ["terraform", "ubuntu", "k3s"]
   node_name   = var.pve_node_name
   vm_id       = "9001"
 
@@ -20,7 +20,7 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
   }
 
   memory {
-    dedicated = 8192
+    dedicated = 4096
   }
 
   operating_system {
@@ -33,7 +33,7 @@ resource "proxmox_virtual_environment_vm" "talos_template" {
 
   disk {
     datastore_id = "local-lvm"
-    file_id      = "local:import/talos-nocloud.qcow2"
+    file_id      = "local:import/noble-server-cloudimg-amd64.qcow2"
     interface    = "scsi0"
     iothread     = true
     cache        = "writeback"
