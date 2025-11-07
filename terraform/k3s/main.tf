@@ -25,9 +25,5 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
       }
     }
     user_data_file_id = proxmox_virtual_environment_file.cloud-init-k3s-cp-01.id
-    user_account {
-      username = var.k3s_vm_user
-      password = "$6$xyz$sXrWZQsFxM4buWr1rE0diQEV3ZB4YoHqHHwZYqe9B1R6j56XSheqA4duoR4OBomyBbs0.HBZsFCBU8JfUlc3z1"
-    }
   }
 }
