@@ -1,8 +1,14 @@
 resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
-  name      = "k3s-cp-01"
-  tags      = ["k3s", "control-plane"]
-  node_name = var.pve_node_name
-  on_boot   = true
+  name        = "k3s-cp-01"
+  description = "K3s control plane node 01"
+  tags        = ["k3s", "control-plane"]
+  node_name   = var.pve_node_name
+  on_boot     = true
+
+  started       = true
+  machine       = "q35"
+  scsi_hardware = "virtio-scsi-single"
+  bios          = "ovmf"
 
   clone {
     vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
