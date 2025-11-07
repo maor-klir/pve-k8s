@@ -1,6 +1,6 @@
 resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
   name        = "k3s-ubuntu-template"
-  description = "Managed by Terraform"
+  description = "Ubuntu 24.04 LTS template for deploying K3s VMs"
   tags        = ["terraform", "ubuntu", "k3s"]
   node_name   = var.pve_node_name
   vm_id       = "9001"
@@ -9,7 +9,9 @@ resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
   started       = false
   machine       = "q35"
   scsi_hardware = "virtio-scsi-single"
+  bios          = "ovmf"
 
+  # https://registry.terraform.io/providers/bpg/proxmox/latest/docs/resources/virtual_environment_vm#qemu-guest-agent
   agent {
     enabled = false
   }
@@ -31,6 +33,11 @@ resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
     bridge = "vmbr0"
   }
 
+  efi_disk {
+    type              = "4m"
+    pre_enrolled_keys = true
+  }
+
   disk {
     datastore_id = "local-lvm"
     file_id      = "local:import/noble-server-cloudimg-amd64.qcow2"
@@ -42,15 +49,5 @@ resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
     size         = 32
   }
 
-  initialization {
-    dns {
-      servers = ["1.1.1.1"]
-    }
-    ip_config {
-      ipv4 {
-        address = "dhcp"
-      }
-    }
-  }
-
+  initialization {}
 }
