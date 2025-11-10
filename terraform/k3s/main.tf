@@ -3,6 +3,7 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
   description = "K3s control plane node 01"
   tags        = ["k3s", "control-plane"]
   node_name   = var.pve_node_name
+  vm_id       = "101"
   on_boot     = true
 
   started       = true
@@ -32,7 +33,6 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
     }
     user_account {
       username = var.k3s_vm_user
-      password = "$6$xyz$sXrWZQsFxM4buWr1rE0diQEV3ZB4YoHqHHwZYqe9B1R6j56XSheqA4duoR4OBomyBbs0.HBZsFCBU8JfUlc3z1"
       keys     = [var.k3s_public_key]
     }
   }
@@ -43,6 +43,7 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-01" {
   description = "K3s worker node 01"
   tags        = ["k3s", "worker"]
   node_name   = var.pve_node_name
+  vm_id       = "102"
   on_boot     = true
 
   started       = true
@@ -72,7 +73,6 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-01" {
     }
     user_account {
       username = var.k3s_vm_user
-      password = "$6$xyz$sXrWZQsFxM4buWr1rE0diQEV3ZB4YoHqHHwZYqe9B1R6j56XSheqA4duoR4OBomyBbs0.HBZsFCBU8JfUlc3z1"
       keys     = [var.k3s_public_key]
     }
   }
@@ -83,6 +83,7 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-02" {
   description = "K3s worker node 02"
   tags        = ["k3s", "worker"]
   node_name   = var.pve_node_name
+  vm_id       = "103"
   on_boot     = true
 
   started       = true
@@ -112,7 +113,6 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-02" {
     }
     user_account {
       username = var.k3s_vm_user
-      password = "$6$xyz$sXrWZQsFxM4buWr1rE0diQEV3ZB4YoHqHHwZYqe9B1R6j56XSheqA4duoR4OBomyBbs0.HBZsFCBU8JfUlc3z1"
       keys     = [var.k3s_public_key]
     }
   }
