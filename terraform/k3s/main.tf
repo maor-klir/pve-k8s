@@ -16,7 +16,7 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
 
   agent {
     # Enable QEMU Guest Agent
-    enabled = true
+    enabled = false
   }
 
   initialization {
@@ -56,7 +56,7 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-01" {
 
   agent {
     # Enable QEMU Guest Agent
-    enabled = true
+    enabled = false
   }
 
   initialization {
@@ -96,7 +96,7 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-02" {
 
   agent {
     # Enable QEMU Guest Agent
-    enabled = true
+    enabled = false
   }
 
   initialization {
