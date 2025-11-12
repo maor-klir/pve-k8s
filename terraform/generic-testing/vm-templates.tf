@@ -2,7 +2,7 @@ resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
   name        = "k3s-ubuntu-template"
   description = "Ubuntu 24.04 LTS template for deploying K3s VMs"
   tags        = ["terraform", "ubuntu", "k3s"]
-  node_name   = var.pve_node_name
+  node_name   = var.pve_node_name.node_01
   vm_id       = "9001"
 
   template      = true

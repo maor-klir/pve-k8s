@@ -1,7 +1,11 @@
 variable "pve_node_name" {
-  type        = string
-  description = "The node name for the Proxmox Virtual Environment API"
-  default     = "pve-01"
+  description = "The Proxmox Virtual Environment node name where VMs will be created"
+  type        = map(string)
+  default = {
+    node_01 = "pve-01"
+    node_02 = "pve-02"
+    node_03 = "pve-03"
+  }
 }
 
 variable "private_ssh_key" {
