@@ -17,13 +17,21 @@ resource "azuread_application" "hcpt_application" {
   owners       = [data.azuread_client_config.current.object_id]
 }
 
+# Wait for AAD replication before creating the service principal.
+# This mitigates the "Resource does not exist" 404 errors caused by
+# replication lag between AAD regions.
+resource "time_sleep" "wait_for_aad_replication" {
+  depends_on      = [azuread_application.hcpt_application]
+  create_duration = "60s"
+}
+
 # Creates a service principal associated with the previously created
 # application registration.
 #
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/service_principal
 resource "azuread_service_principal" "hcpt_service_principal" {
   client_id  = azuread_application.hcpt_application.client_id
-  depends_on = [azuread_application.hcpt_application]
+  depends_on = [time_sleep.wait_for_aad_replication]
 }
 
 # Creates a role assignment which controls the permissions the service
