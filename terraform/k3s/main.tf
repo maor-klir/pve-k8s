@@ -19,6 +19,10 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
     enabled = false
   }
 
+  memory {
+    dedicated = 16384
+  }
+
   initialization {
     dns {
       domain  = var.k3s_vm_dns.domain

@@ -22,7 +22,7 @@ resource "proxmox_virtual_environment_vm" "k3s_ubuntu_template" {
   }
 
   memory {
-    dedicated = 4096
+    dedicated = 8192
   }
 
   operating_system {
