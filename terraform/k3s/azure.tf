@@ -55,6 +55,7 @@ resource "azuread_application_federated_identity_credential" "hcpt_federated_cre
   audiences      = [var.hcpt_azure_audience]
   issuer         = "https://${var.hcpt_hostname}"
   subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:plan"
+  depends_on     = [azuread_application.hcpt_application]
 }
 
 # Creates a federated identity credential which ensures that the given
@@ -67,4 +68,5 @@ resource "azuread_application_federated_identity_credential" "hcpt_federated_cre
   audiences      = [var.hcpt_azure_audience]
   issuer         = "https://${var.hcpt_hostname}"
   subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:apply"
+  depends_on     = [azuread_application.hcpt_application]
 }
