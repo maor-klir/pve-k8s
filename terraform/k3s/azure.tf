@@ -22,7 +22,6 @@ resource "azuread_application" "hcpt_application" {
 #
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/service_principal
 resource "azuread_service_principal" "hcpt_service_principal" {
-  # application_id = azuread_application.hcpt_application.application_id
   client_id  = azuread_application.hcpt_application.client_id
   depends_on = [azuread_application.hcpt_application]
 }
@@ -32,9 +31,10 @@ resource "azuread_service_principal" "hcpt_service_principal" {
 #
 # https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment
 resource "azurerm_role_assignment" "hcpt_role_assignment" {
-  scope                = data.azurerm_subscription.current.id
-  principal_id         = azuread_service_principal.hcpt_service_principal.object_id
-  role_definition_name = "Contributor"
+  scope                            = data.azurerm_subscription.current.id
+  principal_id                     = azuread_service_principal.hcpt_service_principal.object_id
+  role_definition_name             = "Contributor"
+  skip_service_principal_aad_check = true
 }
 
 # Creates a federated identity credential which ensures that the given
