@@ -23,7 +23,8 @@ resource "azuread_application" "hcpt_application" {
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/service_principal
 resource "azuread_service_principal" "hcpt_service_principal" {
   # application_id = azuread_application.hcpt_application.application_id
-  client_id = azuread_application.hcpt_application.client_id
+  client_id  = azuread_application.hcpt_application.client_id
+  depends_on = [azuread_application.hcpt_application]
 }
 
 # Creates a role assignment which controls the permissions the service
