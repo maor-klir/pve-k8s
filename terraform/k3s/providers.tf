@@ -42,6 +42,11 @@ provider "proxmox" {
 }
 
 provider "azurerm" {
+  subscription_id = var.azure_subscription_id
+  features {}
+}
+
+provider "azurerm" {
   alias           = "maors-dev-env"
   subscription_id = var.azure_subscription_id
   features {}

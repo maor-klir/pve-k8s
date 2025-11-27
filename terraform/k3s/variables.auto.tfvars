@@ -8,4 +8,4 @@ k3s_vm_user = "k3s"
 
 # Azure - HCP Terraform integration input variables
 hcpt_organization_name = "maor"
-azure_subscription_id  = "7a07eeec-fee1-4167-a709-209e4f54f334"
+azure_subscription_id  = "f434d9a5-438f-413f-bba0-243d0fbad167"
