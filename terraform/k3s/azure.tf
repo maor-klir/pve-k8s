@@ -29,44 +29,44 @@ resource "azuread_application" "hcpt_application" {
 # application registration.
 #
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/service_principal
-# resource "azuread_service_principal" "hcpt_service_principal" {
-#   client_id  = azuread_application.hcpt_application.client_id
-#   depends_on = [time_sleep.wait_for_aad_replication]
-# }
+resource "azuread_service_principal" "hcpt_service_principal" {
+  client_id = azuread_application.hcpt_application.client_id
+  #   depends_on = [time_sleep.wait_for_aad_replication]
+}
 
-# # Creates a role assignment which controls the permissions the service
-# # principal has within the Azure subscription.
-# #
-# # https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment
-# resource "azurerm_role_assignment" "hcpt_role_assignment" {
-#   scope                = data.azurerm_subscription.current.id
-#   principal_id         = azuread_service_principal.hcpt_service_principal.object_id
-#   role_definition_name = "Contributor"
-#   #   skip_service_principal_aad_check = true
-# }
+# Creates a role assignment which controls the permissions the service
+# principal has within the Azure subscription.
+#
+# https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment
+resource "azurerm_role_assignment" "hcpt_role_assignment" {
+  scope                            = data.azurerm_subscription.current.id
+  principal_id                     = azuread_service_principal.hcpt_service_principal.object_id
+  role_definition_name             = "Contributor"
+  skip_service_principal_aad_check = true
+}
 
-# # Creates a federated identity credential which ensures that the given
-# # workspace will be able to authenticate to Azure for the "plan" run phase.
-# #
-# # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_federated_identity_credential
-# resource "azuread_application_federated_identity_credential" "hcpt_federated_credential_plan" {
-#   application_id = azuread_application.hcpt_application.id
-#   display_name   = "my-hcpt-federated-credential-plan"
-#   audiences      = [var.hcpt_azure_audience]
-#   issuer         = "https://${var.hcpt_hostname}"
-#   subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:plan"
-#   depends_on     = [azuread_application.hcpt_application]
-# }
+# Creates a federated identity credential which ensures that the given
+# workspace will be able to authenticate to Azure for the "plan" run phase.
+#
+# https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_federated_identity_credential
+resource "azuread_application_federated_identity_credential" "hcpt_federated_credential_plan" {
+  application_id = azuread_application.hcpt_application.id
+  display_name   = "my-hcpt-federated-credential-plan"
+  audiences      = [var.hcpt_azure_audience]
+  issuer         = "https://${var.hcpt_hostname}"
+  subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:plan"
+  depends_on     = [azuread_application.hcpt_application]
+}
 
-# # Creates a federated identity credential which ensures that the given
-# # workspace will be able to authenticate to Azure for the "apply" run phase.
-# #
-# # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_federated_identity_credential
-# resource "azuread_application_federated_identity_credential" "hcpt_federated_credential_apply" {
-#   application_id = azuread_application.hcpt_application.id
-#   display_name   = "my-hcpt-federated-credential-apply"
-#   audiences      = [var.hcpt_azure_audience]
-#   issuer         = "https://${var.hcpt_hostname}"
-#   subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:apply"
-#   depends_on     = [azuread_application.hcpt_application]
-# }
+# Creates a federated identity credential which ensures that the given
+# workspace will be able to authenticate to Azure for the "apply" run phase.
+#
+# https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_federated_identity_credential
+resource "azuread_application_federated_identity_credential" "hcpt_federated_credential_apply" {
+  application_id = azuread_application.hcpt_application.id
+  display_name   = "my-hcpt-federated-credential-apply"
+  audiences      = [var.hcpt_azure_audience]
+  issuer         = "https://${var.hcpt_hostname}"
+  subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:apply"
+  depends_on     = [azuread_application.hcpt_application]
+}
