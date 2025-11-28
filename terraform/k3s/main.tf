@@ -11,16 +11,30 @@ resource "proxmox_virtual_environment_vm" "k3s-cp-01" {
   scsi_hardware = "virtio-scsi-single"
   bios          = "ovmf"
 
-  clone {
-    vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
-  }
+  # clone {
+  #   vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
+  # }
 
   agent {
     enabled = false
   }
 
+  cpu {
+    cores = 2
+    type  = "host"
+  }
+
   memory {
     dedicated = 16384
+  }
+
+  operating_system {
+    type = "l26"
+  }
+
+  efi_disk {
+    type              = "4m"
+    pre_enrolled_keys = true
   }
 
   initialization {
@@ -54,12 +68,30 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-01" {
   scsi_hardware = "virtio-scsi-single"
   bios          = "ovmf"
 
-  clone {
-    vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
-  }
+  # clone {
+  #   vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
+  # }
 
   agent {
     enabled = false
+  }
+
+  cpu {
+    cores = 2
+    type  = "host"
+  }
+
+  memory {
+    dedicated = 8192
+  }
+
+  operating_system {
+    type = "l26"
+  }
+
+  efi_disk {
+    type              = "4m"
+    pre_enrolled_keys = true
   }
 
   initialization {
@@ -93,12 +125,30 @@ resource "proxmox_virtual_environment_vm" "k3s-worker-02" {
   scsi_hardware = "virtio-scsi-single"
   bios          = "ovmf"
 
-  clone {
-    vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
-  }
+  # clone {
+  #   vm_id = data.proxmox_virtual_environment_vm.k3s-ubuntu-template.vm_id
+  # }
 
   agent {
     enabled = false
+  }
+
+  cpu {
+    cores = 2
+    type  = "host"
+  }
+
+  memory {
+    dedicated = 8192
+  }
+
+  operating_system {
+    type = "l26"
+  }
+
+  efi_disk {
+    type              = "4m"
+    pre_enrolled_keys = true
   }
 
   initialization {
