@@ -36,9 +36,9 @@ variable "k3s_public_key" {
 #   description = "Cilium CLI version"
 #   type        = string
 # }
-##########################################################
-##### Azure variables for HCP Terraform integration  #####
-##########################################################
+########################################################################################
+##### Azure variables for HCP Terraform integration - Dynamic provider credentials #####
+########################################################################################
 
 variable "hcpt_azure_audience" {
   type        = string
@@ -72,4 +72,29 @@ variable "hcpt_workspace_name" {
 variable "azure_subscription_id" {
   type        = string
   description = "Azure Subscription ID where resources will be created"
+}
+
+################################################################
+##### Azure variables for workload identity implementation #####
+################################################################
+
+variable "oidc_rg" {
+  type        = string
+  description = "OIDC issuer resource group"
+}
+
+variable "oidc_location" {
+  type        = string
+  description = "OIDC issuer resource group location"
+  default     = "West Europe"
+}
+
+variable "oidc_storage_account" {
+  type        = string
+  description = "OIDC issuer storage account name"
+}
+
+variable "oidc_storage_container" {
+  type        = string
+  description = "OIDC issuer storage container name"
 }

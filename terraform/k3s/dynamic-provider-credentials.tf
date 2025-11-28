@@ -11,6 +11,7 @@ data "azurerm_subscription" "current" {
 
 # Fetch the Application Administrator role details
 data "azuread_directory_role_templates" "all_roles" {}
+
 locals {
   app_admin_role_id = one([
     for role in data.azuread_directory_role_templates.all_roles.role_templates : role.object_id
