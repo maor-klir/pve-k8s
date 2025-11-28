@@ -9,6 +9,15 @@ data "azuread_client_config" "current" {}
 data "azurerm_subscription" "current" {
 }
 
+# Fetch the Application Administrator role details
+data "azuread_directory_role_templates" "all_roles" {}
+locals {
+  app_admin_role_id = one([
+    for role in data.azuread_directory_role_templates.all_roles.role_templates : role.object_id
+    if role.display_name == "Application Administrator"
+  ])
+}
+
 # Creates an application registration within Azure Active Directory.
 #
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application
@@ -34,15 +43,31 @@ resource "azuread_service_principal" "hcpt_service_principal" {
   #   depends_on = [time_sleep.wait_for_aad_replication]
 }
 
-# Creates a role assignment which controls the permissions the service
+# Creates role assignments which control the permissions the service
 # principal has within the Azure subscription.
 #
 # https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment
-resource "azurerm_role_assignment" "hcpt_role_assignment" {
+resource "azurerm_role_assignment" "hcpt_contributor_role_assignment" {
   scope                            = data.azurerm_subscription.current.id
   principal_id                     = azuread_service_principal.hcpt_service_principal.object_id
   role_definition_name             = "Contributor"
   skip_service_principal_aad_check = true
+}
+
+resource "azurerm_role_assignment" "hcpt_rbac_role_assignment" {
+  scope                            = data.azurerm_subscription.current.id
+  principal_id                     = azuread_service_principal.hcpt_service_principal.object_id
+  role_definition_name             = "Role Based Access Control Administrator"
+  skip_service_principal_aad_check = true
+}
+
+# Assign the Entra ID Directory Role
+resource "azuread_directory_role_assignment" "hcpt_app_admin_assignment" {
+  # The role is assigned at the Tenant/Directory level, so the scope is the root directory '/'
+  # This argument defaults to '/' if omitted, but it is good practice to include it for clarity.
+  directory_scope_id  = "/"
+  principal_object_id = azuread_service_principal.hcpt_service_principal.object_id
+  role_id             = local.app_admin_role_id
 }
 
 # Creates a federated identity credential which ensures that the given
