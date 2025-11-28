@@ -51,7 +51,7 @@ resource "azurerm_role_assignment" "hcpt_role_assignment" {
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_federated_identity_credential
 resource "azuread_application_federated_identity_credential" "hcpt_federated_credential_plan" {
   application_id = azuread_application.hcpt_application.id
-  display_name   = "my-hcpt-federated-credential-plan"
+  display_name   = "hcpt-federated-credential-plan"
   audiences      = [var.hcpt_azure_audience]
   issuer         = "https://${var.hcpt_hostname}"
   subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:plan"
@@ -64,7 +64,7 @@ resource "azuread_application_federated_identity_credential" "hcpt_federated_cre
 # https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_federated_identity_credential
 resource "azuread_application_federated_identity_credential" "hcpt_federated_credential_apply" {
   application_id = azuread_application.hcpt_application.id
-  display_name   = "my-hcpt-federated-credential-apply"
+  display_name   = "hcpt-federated-credential-apply"
   audiences      = [var.hcpt_azure_audience]
   issuer         = "https://${var.hcpt_hostname}"
   subject        = "organization:${var.hcpt_organization_name}:project:${var.hcpt_project_name}:workspace:${var.hcpt_workspace_name}:run_phase:apply"
