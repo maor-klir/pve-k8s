@@ -54,6 +54,7 @@ variable "hcpt_hostname" {
 
 variable "hcpt_organization_name" {
   type        = string
+  default     = "maor"
   description = "The name of our HCP Terraform organization"
 }
 
@@ -65,7 +66,6 @@ variable "hcpt_project_name" {
 
 variable "hcpt_workspace_name" {
   type        = string
-  default     = "my-azure-workspace"
   description = "The name of the workspace that we'd like to create and connect to Azure"
 }
 
