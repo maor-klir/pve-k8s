@@ -94,7 +94,7 @@ resource "azuread_service_principal" "azwi_service_principal" {
   client_id = azuread_application.azwi_application.client_id
 }
 
-resource "azurerm_role_assignment" "azwi_contributor_role_assignment" {
+resource "azurerm_role_assignment" "azwi_kv_secrets_user_role_assignment" {
   scope                            = azurerm_key_vault.akv_azwi.id
   principal_id                     = azuread_service_principal.azwi_service_principal.object_id
   role_definition_name             = "Key Vault Secrets User"
