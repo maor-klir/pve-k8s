@@ -78,7 +78,7 @@ resource "azurerm_resource_group" "azwi_rg" {
 resource "azurerm_key_vault" "akv_azwi" {
   name                       = var.akv_azwi_name
   location                   = var.akv_azwi_location
-  resource_group_name        = var.azwi_rg
+  resource_group_name        = azurerm_resource_group.azwi_rg.name
   tenant_id                  = data.azuread_client_config.current.tenant_id
   sku_name                   = "standard"
   rbac_authorization_enabled = true
