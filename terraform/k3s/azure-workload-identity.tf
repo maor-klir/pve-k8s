@@ -109,4 +109,5 @@ resource "azuread_application_federated_identity_credential" "azwi_federated_cre
   audiences      = ["api://AzureADTokenExchange"]
   issuer         = local.oidc_issuer_uri
   subject        = "system:serviceaccount:${var.azwi_service_account_namespace}:${var.azwi_service_account_name}"
+  depends_on     = [azuread_application.azwi_application]
 }
