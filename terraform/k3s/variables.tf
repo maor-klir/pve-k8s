@@ -83,7 +83,7 @@ variable "oidc_rg" {
   description = "OIDC issuer resource group"
 }
 
-variable "oidc_location" {
+variable "oidc_rg_location" {
   type        = string
   description = "OIDC issuer resource group location"
   default     = "West Europe"
@@ -97,4 +97,38 @@ variable "oidc_storage_account" {
 variable "oidc_storage_container" {
   type        = string
   description = "OIDC issuer storage container name"
+}
+
+variable "azwi_rg" {
+  type        = string
+  description = "Azure Workload Identity resource group name"
+}
+
+variable "azwi_rg_location" {
+  type        = string
+  description = "Azure Workload Identity resource group location"
+  default     = "West Europe"
+}
+
+variable "akv_azwi_name" {
+  type        = string
+  description = "Azure Key Vault for Azure Workload Identity name"
+}
+
+variable "akv_azwi_location" {
+  type        = string
+  description = "Azure Key Vault for Azure Workload Identity location"
+  default     = "West Europe"
+}
+
+variable "azwi_service_account_namespace" {
+  type        = string
+  description = "Kubernetes namespace for the Azure Workload Identity service account"
+  default     = "external-secrets-operator"
+}
+
+variable "azwi_service_account_name" {
+  type        = string
+  description = "Kubernetes service account name for Azure Workload Identity"
+  default     = "workload-identity-sa"
 }
