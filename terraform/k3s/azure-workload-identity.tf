@@ -65,7 +65,7 @@ resource "azurerm_storage_blob" "jwks_document" {
 }
 
 ################################################################################################
-### Set up the webhook to acquire an Entra ID token to access a secret in an Azure Key Vault ###
+### Set up Azure Workload Identity to acquire an Entra ID token to access a secret in an Azure Key Vault ###
 ################################################################################################
 
 resource "azurerm_resource_group" "azwi_rg" {
