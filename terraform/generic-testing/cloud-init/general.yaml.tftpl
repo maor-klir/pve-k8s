@@ -3,7 +3,7 @@ users:
   - name: ${username}
     lock_passwd: true # Disable password login
     ssh_authorized_keys:
-      - ${public-key}
+      - ${public_key}
 
 hostname: ${hostname}
 locale: en_US.UTF-8
@@ -16,7 +16,7 @@ write_files:
   - path: /etc/ssh/sshd_config.d/01-ssh-hardening.conf
     content: |
       PermitRootLogin no
-      PasswordAuthentication yes
+      PasswordAuthentication no
       ChallengeResponseAuthentication no
       UsePAM yes
 

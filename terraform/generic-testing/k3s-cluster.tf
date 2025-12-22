@@ -9,7 +9,7 @@ locals {
         description = "K3s ${var.environment} control plane node ${format("%02d", i + 1)}"
         tags        = ["k3s", "control-plane", var.environment]
         role        = "control-plane"
-        node_name   = var.pve_nodes[i % length(var.pve_nodes)]
+        node_name   = var.pve_node_name[i % length(var.pve_node_name)]
         vm_id       = var.vm_id_start + i
         ip_address  = "${var.base_ip_address}${var.vm_id_start + i}"
         memory      = var.control_plane_memory
@@ -24,7 +24,7 @@ locals {
         description = "K3s ${var.environment} worker node ${format("%02d", i + 1)}"
         tags        = ["k3s", "worker", var.environment]
         role        = "worker"
-        node_name   = var.pve_nodes[(var.control_plane_count + i) % length(var.pve_nodes)]
+        node_name   = var.pve_node_name[(var.control_plane_count + i) % length(var.pve_node_name)]
         vm_id       = var.vm_id_start + var.control_plane_count + i
         ip_address  = "${var.base_ip_address}${var.vm_id_start + var.control_plane_count + i}"
         memory      = var.worker_memory
@@ -47,9 +47,9 @@ resource "proxmox_virtual_environment_file" "user_data" {
     data = templatefile(
       each.value.role == "control-plane" ? var.user_data_control_plane : var.user_data_worker,
       {
-        general-config = templatefile(var.user_data_general, {
-          username   = var.user_data_template_vars.k3s_vm_user
-          public-key = var.user_data_template_vars.k3s_public_key
+        general_config = templatefile(var.user_data_general, {
+          username   = var.k3s_vm_user
+          public_key = var.k3s_public_key
           hostname   = each.value.name
         })
       }
@@ -74,7 +74,7 @@ resource "proxmox_virtual_environment_vm" "k3s_nodes" {
   bios          = "ovmf"
 
   agent {
-    enabled = false
+    enabled = true
   }
 
   cpu {

@@ -19,10 +19,10 @@ variable "private_ssh_key" {
 variable "environment" {
   description = "Environment name"
   type        = string
-  # validation {
-  #   condition     = contains(["qa", "prod"], var.environment)
-  #   error_message = "Environment must be either 'qa' or 'prod'."
-  # }
+  validation {
+    condition     = contains(["testing", "qa", "prod"], var.environment)
+    error_message = "Environment must be one of 'testing', 'qa', or 'prod'."
+  }
 }
 
 variable "control_plane_count" {
@@ -40,6 +40,7 @@ variable "worker_count" {
 variable "base_ip_address" {
   description = "Base IP address for the VMs"
   type        = string
+  default     = "192.168.0."
 }
 
 variable "vm_id_start" {
@@ -47,15 +48,10 @@ variable "vm_id_start" {
   type        = number
 }
 
-variable "pve_nodes" {
-  description = "List of Proxmox node names for VM placement"
-  type        = list(string)
-}
-
 variable "control_plane_memory" {
   description = "Memory allocation for control plane nodes in MB"
   type        = number
-  default     = 16384
+  default     = 8192
 }
 
 variable "control_plane_cores" {
@@ -107,18 +103,21 @@ variable "user_data_worker" {
   default     = "cloud-init/worker.yaml.tftpl"
 }
 
-variable "user_data_template_vars" {
-  description = "Variables to pass to user-data template"
-  type = object({
-    k3s_vm_user    = string
-    k3s_public_key = string
-  })
-}
-
 variable "k3s_vm_dns" {
   description = "DNS configuration for K3s VMs"
   type = object({
     domain  = string
     servers = list(string)
   })
+}
+
+variable "k3s_vm_user" {
+  description = "K3s VM username"
+  type        = string
+  default     = "k3s"
+}
+
+variable "k3s_public_key" {
+  description = "K3s user public key"
+  type        = string
 }
