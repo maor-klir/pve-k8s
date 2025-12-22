@@ -34,7 +34,7 @@ variable "worker_count" {
 }
 
 variable "base_ip_address" {
-  description = "Base IP address for the VMs"
+  description = "Base IP address for the VMs (ending with a dot)"
   type        = string
   default     = "192.168.0."
 }
