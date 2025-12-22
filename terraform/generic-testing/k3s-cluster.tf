@@ -107,7 +107,7 @@ resource "proxmox_virtual_environment_vm" "k3s_nodes" {
     cache        = "writeback"
     discard      = "on"
     ssd          = true
-    size         = 32
+    size         = 32 # Size in GiB (Proxmox disk size is specified in GiB)
   }
 
   initialization {
