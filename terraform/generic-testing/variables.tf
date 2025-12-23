@@ -102,7 +102,7 @@ variable "user_data_worker" {
 variable "k3s_vm_dns" {
   description = "DNS configuration for K3s VMs"
   type = object({
-    domain  = string
+    domain  = list(string)
     servers = list(string)
   })
 }
