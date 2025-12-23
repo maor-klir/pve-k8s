@@ -53,8 +53,8 @@ resource "proxmox_virtual_environment_file" "user_data" {
           hostname      = each.value.name
           ip_address    = "${each.value.ip_address}/${var.subnet_mask}"
           gateway       = var.gateway
-          search_domain = jsonencode(var.k3s_vm_dns.domain)
-          dns_server    = jsonencode(var.k3s_vm_dns.servers)
+          search_domain = join(", ", var.k3s_vm_dns.domain)
+          dns_server    = join(", ", var.k3s_vm_dns.servers)
         })
       }
     )
