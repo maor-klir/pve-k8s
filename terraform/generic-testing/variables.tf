@@ -99,13 +99,13 @@ variable "user_data_worker" {
   default     = "cloud-init/worker.yaml.tftpl"
 }
 
-variable "k3s_vm_dns" {
-  description = "DNS configuration for K3s VMs"
-  type = object({
-    domain  = list(string)
-    servers = list(string)
-  })
-}
+# variable "k3s_vm_dns" {
+#   description = "DNS configuration for K3s VMs"
+#   type = object({
+#     domain  = list(string)
+#     servers = list(string)
+#   })
+# }
 
 variable "k3s_vm_user" {
   description = "K3s VM username"

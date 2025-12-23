@@ -48,13 +48,13 @@ resource "proxmox_virtual_environment_file" "user_data" {
       each.value.role == "control-plane" ? var.user_data_control_plane : var.user_data_worker,
       {
         general_config = templatefile(var.user_data_general, {
-          username      = var.k3s_vm_user
-          public_key    = var.k3s_public_key
-          hostname      = each.value.name
-          ip_address    = "${each.value.ip_address}/${var.subnet_mask}"
-          gateway       = var.gateway
-          search_domain = join(", ", var.k3s_vm_dns.domain)
-          dns_server    = join(", ", var.k3s_vm_dns.servers)
+          username   = var.k3s_vm_user
+          public_key = var.k3s_public_key
+          hostname   = each.value.name
+          ip_address = "${each.value.ip_address}/${var.subnet_mask}"
+          gateway    = var.gateway
+          # search_domain = join(", ", var.k3s_vm_dns.domain)
+          # dns_server    = join(", ", var.k3s_vm_dns.servers)
         })
       }
     )

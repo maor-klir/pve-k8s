@@ -49,8 +49,8 @@ network:
         - to: default
           via: ${gateway}
       nameservers:
-        search: [${search_domain}]
-        addresses: [${dns_server}]
+        search: [local]
+        addresses: [1.1.1.1, 1.0.0.1]
 
 runcmd:
   - systemctl enable --now qemu-guest-agent
