@@ -2,6 +2,7 @@
 users:
   - name: ${username}
     lock_passwd: true # Disable password login
+    groups: [adm, cdrom, dip, plugdev, lxd, sudo]
     shell: /bin/bash
     sudo: ["ALL=(ALL) NOPASSWD:ALL"]
     ssh_authorized_keys:
@@ -30,12 +31,12 @@ packages:
   - qemu-guest-agent
   - net-tools
 
-runcmd:
-  - systemctl enable --now qemu-guest-agent
-
 # Reboot immediately after cloud-init completes
 power_state:
   delay: now
   mode: reboot
   message: "Rebooting after cloud-init completion..."
   condition: true
+
+runcmd:
+  - systemctl enable --now qemu-guest-agent
