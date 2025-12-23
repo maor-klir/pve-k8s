@@ -38,19 +38,5 @@ power_state:
   message: "Rebooting after cloud-init completion..."
   condition: true
 
-network:
-  version: 2
-  renderer: networkd
-  ethernets:
-    eth0:
-      addresses:
-        - ${ip_address}
-      routes:
-        - to: default
-          via: ${gateway}
-      nameservers:
-        search: [local]
-        addresses: [1.1.1.1, 1.0.0.1]
-
 runcmd:
   - systemctl enable --now qemu-guest-agent

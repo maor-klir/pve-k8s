@@ -51,10 +51,6 @@ resource "proxmox_virtual_environment_file" "user_data" {
           username   = var.k3s_vm_user
           public_key = var.k3s_public_key
           hostname   = each.value.name
-          ip_address = "${each.value.ip_address}/${var.subnet_mask}"
-          gateway    = var.gateway
-          # search_domain = join(", ", var.k3s_vm_dns.domain)
-          # dns_server    = join(", ", var.k3s_vm_dns.servers)
         })
       }
     )
@@ -115,16 +111,16 @@ resource "proxmox_virtual_environment_vm" "k3s_nodes" {
   }
 
   initialization {
-    # dns {
-    #   domain  = var.k3s_vm_dns.domain
-    #   servers = var.k3s_vm_dns.servers
-    # }
-    # ip_config {
-    #   ipv4 {
-    #     address = "${each.value.ip_address}/${var.subnet_mask}"
-    #     gateway = var.gateway
-    #   }
-    # }
+    dns {
+      domain  = var.k3s_vm_dns.domain
+      servers = var.k3s_vm_dns.servers
+    }
+    ip_config {
+      ipv4 {
+        address = "${each.value.ip_address}/${var.subnet_mask}"
+        gateway = var.gateway
+      }
+    }
     user_data_file_id = proxmox_virtual_environment_file.user_data[each.key].id
   }
 }
