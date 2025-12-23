@@ -1,4 +1,7 @@
 locals {
+  # Get the first control plane IP address
+  control_plane_ip = "${var.base_ip_address}${var.vm_id_start}"
+
   # Create a map of all nodes with their properties
   nodes = merge(
     # Control plane nodes
@@ -52,6 +55,9 @@ resource "proxmox_virtual_environment_file" "user_data" {
           public_key = var.k3s_public_key
           hostname   = each.value.name
         })
+        k3s_token        = var.k3s_token
+        control_plane_ip = local.control_plane_ip
+        k3s_cluster_port = var.k3s_cluster_port
       }
     )
   }
