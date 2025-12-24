@@ -2,12 +2,11 @@ ${general_config}
 
 runcmd:
   - systemctl enable --now qemu-guest-agent
-  - curl -sfL https://get.k3s.io | sh -s - \
-    --token "${k3s_token}" \
-    --flannel-backend=none \
-    --disable-helm-controller \
-    --disable-kube-proxy \
-    --disable=servicelb \
-    --disable-network-policy \
-    --disable traefik \
-    --cluster-init
+  - curl -sfL https://get.k3s.io | sh -s - --token "${k3s_token}" --flannel-backend=none --disable-helm-controller --disable-kube-proxy --disable=servicelb --disable-network-policy --disable traefik --cluster-init
+
+# Reboot immediately after cloud-init completes
+power_state:
+  delay: now
+  mode: reboot
+  message: "Rebooting after cloud-init completion..."
+  condition: true
