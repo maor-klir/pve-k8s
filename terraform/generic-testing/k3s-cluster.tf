@@ -55,7 +55,8 @@ resource "proxmox_virtual_environment_file" "user_data" {
           public_key = var.k3s_public_key
           hostname   = each.value.name
         })
-        k3s_script    = templatefile("./scripts/k3s.sh", { k3s_token = var.k3s_token })
+        k3s_script           = templatefile("./scripts/k3s.sh", { k3s_token = var.k3s_token })
+        wait_for_k3s_script  = templatefile("./scripts/wait-for-k3s.sh", {})
         # Using templatefile() for consistency, even though cilium.sh currently has no template variables
         cilium_script = templatefile("./scripts/cilium.sh", {})
         cilium_values = templatefile("./helm/cilium-values.yaml.tftpl", {

@@ -7,6 +7,11 @@ write_files:
     content: |
       ${indent(6, k3s_script)}
   - owner: root:root
+    path: /root/wait-for-k3s.sh
+    permissions: 0775
+    content: |
+      ${indent(6, wait_for_k3s_script)}
+  - owner: root:root
     path: /root/cilium.sh
     permissions: 0775
     content: |
@@ -20,7 +25,7 @@ write_files:
 runcmd:
   - systemctl enable --now qemu-guest-agent
   - /root/k3s.sh
-  - bash -c 'export KUBECONFIG=/etc/rancher/k3s/k3s.yaml; for i in {1..60}; do kubectl get nodes >/dev/null 2>&1 && exit 0; sleep 5; done; echo "K3s API server did not become ready in time" >&2; exit 1'
+  - /root/wait-for-k3s.sh
   - /root/cilium.sh
 
 # Reboot immediately after cloud-init completes
