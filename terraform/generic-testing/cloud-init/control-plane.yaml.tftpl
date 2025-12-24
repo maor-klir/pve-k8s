@@ -5,21 +5,27 @@ write_files:
     path: /root/k3s.sh
     permissions: 0775
     content: |
-      ${k3s_script}
+      ${indent(6, k3s_script)}
+  - owner: root:root
+    path: /root/wait-for-k3s.sh
+    permissions: 0775
+    content: |
+      ${indent(6, wait_for_k3s_script)}
   - owner: root:root
     path: /root/cilium.sh
     permissions: 0775
     content: |
-      ${cilium_script}
+      ${indent(6, cilium_script)}
   - owner: root:root
     path: /root/cilium-values.yaml
     permissions: 0644
     content: |
-      ${cilium_values}
+      ${indent(6, cilium_values)}
 
 runcmd:
   - systemctl enable --now qemu-guest-agent
   - /root/k3s.sh
+  - /root/wait-for-k3s.sh
   - /root/cilium.sh
 
 # Reboot immediately after cloud-init completes
