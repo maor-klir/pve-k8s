@@ -49,7 +49,16 @@ resource "proxmox_virtual_environment_file" "user_data" {
     file_name = "user-data-${each.value.name}.yaml"
     data = templatefile(
       each.value.role == "control-plane" ? var.user_data_control_plane : var.user_data_worker,
-      {
+      each.value.role == "control-plane" ? {
+        general_config = templatefile(var.user_data_general, {
+          username   = var.k3s_vm_user
+          public_key = var.k3s_public_key
+          hostname   = each.value.name
+        })
+        k3s_script    = templatefile("./scripts/k3s.sh", { k3s_token = var.k3s_token })
+        cilium_script = file("./scripts/cilium.sh")
+        cilium_values = file("./helm/cilium-values.yaml")
+        } : {
         general_config = templatefile(var.user_data_general, {
           username   = var.k3s_vm_user
           public_key = var.k3s_public_key

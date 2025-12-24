@@ -1,8 +1,26 @@
 ${general_config}
 
+write_files:
+  - owner: root:root
+    path: /root/k3s.sh
+    permissions: 0775
+    content: |
+      ${k3s_script}
+  - owner: root:root
+    path: /root/cilium.sh
+    permissions: 0775
+    content: |
+      ${cilium_script}
+  - owner: root:root
+    path: /root/cilium-values.yaml
+    permissions: 0644
+    content: |
+      ${cilium_values}
+
 runcmd:
   - systemctl enable --now qemu-guest-agent
-  - curl -sfL https://get.k3s.io | sh -s - --token "${k3s_token}" --flannel-backend=none --disable-helm-controller --disable-kube-proxy --disable=servicelb --disable-network-policy --disable traefik --cluster-init
+  - /root/k3s.sh
+  - /root/cilium.sh
 
 # Reboot immediately after cloud-init completes
 power_state:
