@@ -8,4 +8,5 @@ k3s_vm_dns = {
 }
 
 # K3s VM variables
-vm_id_start = 231
+vm_id_start  = 231
+worker_count = 2
