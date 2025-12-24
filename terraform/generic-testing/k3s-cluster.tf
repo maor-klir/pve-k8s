@@ -56,6 +56,7 @@ resource "proxmox_virtual_environment_file" "user_data" {
           hostname   = each.value.name
         })
         k3s_script    = templatefile("./scripts/k3s.sh", { k3s_token = var.k3s_token })
+        # Using templatefile() for consistency, even though cilium.sh currently has no template variables
         cilium_script = templatefile("./scripts/cilium.sh", {})
         cilium_values = templatefile("./helm/cilium-values.yaml.tftpl", {
           k8sServiceHost = local.control_plane_ip
