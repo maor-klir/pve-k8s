@@ -3,7 +3,7 @@ terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      version = ">= 0.85"
+      version = "~> 0.89"
     }
     local = {
       source  = "hashicorp/local"
@@ -22,7 +22,6 @@ terraform {
 provider "proxmox" {
   # Configuration options
   insecure = true
-
   ssh {
     agent       = false
     private_key = base64decode(var.private_ssh_key)
