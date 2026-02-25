@@ -66,7 +66,7 @@ resource "proxmox_virtual_environment_vm" "ubuntu_latest_cloud_image" {
     }
     ip_config {
       ipv4 {
-        address = "192.168.1.20/24"
+        address = "192.168.0.20/24"
         gateway = var.gateway
       }
     }
