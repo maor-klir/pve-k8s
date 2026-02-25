@@ -24,6 +24,7 @@ resource "proxmox_virtual_environment_vm" "ubuntu_latest_cloud_image" {
 
   agent {
     enabled = true
+    timeout = "3m" # Reduce from default 15m
   }
 
   cpu {
