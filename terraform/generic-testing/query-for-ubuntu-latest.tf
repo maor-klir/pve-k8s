@@ -5,6 +5,7 @@ resource "proxmox_virtual_environment_download_file" "latest_noble_qcow2_img" {
   url                = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
   checksum           = "e8d6f52ed2f4da39e9194b6cd6b050ecb4fe50648819045d0aa8ae1f109a8d91"
   checksum_algorithm = "sha256"
+  verify             = false
 }
 
 resource "proxmox_virtual_environment_vm" "ubuntu_latest_cloud_image" {
