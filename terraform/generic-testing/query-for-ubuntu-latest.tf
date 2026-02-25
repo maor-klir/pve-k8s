@@ -6,7 +6,7 @@ resource "proxmox_virtual_environment_download_file" "latest_noble_qcow2_img" {
   file_name          = "latest-noble-server-cloudimg-amd64.qcow2"
   checksum           = local.noble_amd64_checksum
   checksum_algorithm = "sha256"
-  overwrite          = false
+  overwrite          = true
 }
 
 resource "proxmox_virtual_environment_vm" "ubuntu_latest_cloud_image" {

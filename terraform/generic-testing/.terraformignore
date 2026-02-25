@@ -1,0 +1,7 @@
+generic-ubuntu-clone.tf
+
+k3s-cluster.tf
+
+vm-templates.tf
+
+query-for-ubuntu-latest.tf
