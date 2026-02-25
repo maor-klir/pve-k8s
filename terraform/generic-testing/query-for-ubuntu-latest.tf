@@ -3,6 +3,7 @@ resource "proxmox_virtual_environment_download_file" "latest_noble_qcow2_img" {
   datastore_id       = "local"
   node_name          = var.pve_node_name[0]
   url                = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
+  file_name          = "latest-noble-server-cloudimg-amd64.qcow2"
   checksum           = local.noble_amd64_checksum
   checksum_algorithm = "sha256"
   overwrite          = false
